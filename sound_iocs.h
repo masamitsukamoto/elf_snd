@@ -3,20 +3,22 @@ void *bswapl(void *adrs);
 
 // アレイチェインテーブル構造体を定義
 // 構造体のアライメントは2にする
-#pragma pack(2)
+#pragma pack(push, 2)
 struct _chain {
 	void *addr;
 	unsigned short len;
 };
+#pragma pack(pop)
 
 // リンクアレイチェインテーブル構造体を定義
 // 構造体のアライメントは2にする
-#pragma pack(2)
+#pragma pack(push, 2)
 struct _chain2 {
 	void *addr;
 	unsigned short len;
 	struct _chain2 *next;
 };
+#pragma pack(pop)
 
 
 void sound_iocs_init();
