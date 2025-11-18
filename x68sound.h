@@ -102,11 +102,11 @@ extern int X68Sound_Load();
 
 
 // DMAに16bit値をビッグエンディアン(68オーダー)で書き込む
-#define	X68Sound_DmaPokeW(adrs,data)	(X68Sound_DmaPoke((adrs),(unsigned short)(data)>>8), \
-										 X68Sound_DmaPoke((adrs)+1, (unsigned short)(data)))
+#define	X68Sound_DmaPokeW(adrs,data)	(X68Sound_DmaPoke((adrs),(unsigned char)((unsigned short)(data)>>8)), \
+										 X68Sound_DmaPoke((adrs)+1, (unsigned char)((unsigned short)(data))))
 // DMAに32bit値をビッグエンディアン(68オーダー)で書き込む
-#define	X68Sound_DmaPokeL(adrs,data)	(X68Sound_DmaPoke((adrs),(unsigned int)(data)>>24), \
-										 X68Sound_DmaPoke((adrs)+1, (unsigned int)(data)>>16), \
-										 X68Sound_DmaPoke((adrs)+2, (unsigned int)(data)>>8), \
-										 X68Sound_DmaPoke((adrs)+3, (unsigned int)(data)))
+#define	X68Sound_DmaPokeL(adrs,data)	(X68Sound_DmaPoke((adrs),(unsigned char)((unsigned int)(data)>>24)), \
+										 X68Sound_DmaPoke((adrs)+1, (unsigned char)((unsigned int)(data)>>16)), \
+										 X68Sound_DmaPoke((adrs)+2, (unsigned char)((unsigned int)(data)>>8)), \
+										 X68Sound_DmaPoke((adrs)+3, (unsigned char)((unsigned int)(data))))
 #define X68Sound_y(no,data)	(X68Sound_OpmReg(no),X68Sound_OpmPoke(data))
